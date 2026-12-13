@@ -2,7 +2,7 @@ from flask import Flask, render_template_string
 import json
 import os
 
-app = Flask(name)
+app = Flask(__name__)
 
 STEPS = [
     {
