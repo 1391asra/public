@@ -2,7 +2,7 @@ from flask import Flask, render_template_string
 import json
 import os
 
-app = Flask(name)
+app = Flask("app")
 
 STEPS = [
     {
@@ -191,6 +191,6 @@ HTML = """
 def index():
     return render_template_string(HTML, steps=STEPS, steps_json=json.dumps(STEPS, ensure_ascii=False))
 
-if name == "main":
+if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
     app.run(host="0.0.0.0", port=port)
