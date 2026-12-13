@@ -2,7 +2,7 @@ from flask import Flask, render_template_string
 import json
 import os
 
-app = Flask("app")
+app = Flask("BiotechGame")
 
 STEPS = [
     {
@@ -71,7 +71,6 @@ HTML = """
   h1 { text-align: center; font-size: 24px; margin-bottom: 8px; background: linear-gradient(90deg, #ff9a9e, #fad0c4, #fbc2eb); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
   .subtitle { text-align: center; color: #aaa; font-size: 13px; margin-bottom: 20px; }
   .steps-bar { display: flex; justify-content: space-between; margin-bottom: 25px; padding: 0 10px; }
-  .step-dot { width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: bold; border: 2px solid rgba(255,255,255,0.2); transition: all 0.3s; }
   .step-dot.active { background: linear-gradient(135deg, #ff9a9e, #fad0c4); color: #1a1a2e; border-color: #fff; transform: scale(1.15); box-shadow: 0 0 20px rgba(255,154,158,0.6); }
   .step-dot.done { background: #2ed573; border-color: #2ed573; }
   .step-title { font-size: 17px; font-weight: bold; margin-bottom: 8px; color: #ffd6e0; }
@@ -181,7 +180,9 @@ HTML = """
     ;
   }
 
-  renderStep();
+  window.onload = function() {
+    renderStep();
+  };
 </script>
 </body>
 </html>
@@ -191,6 +192,7 @@ HTML = """
 def index():
     return render_template_string(HTML, steps=STEPS, steps_json=json.dumps(STEPS, ensure_ascii=False))
 
-if __name__ == "__main__":
+if True:
     port = int(os.environ.get("PORT", 5000))
     app.run(host="0.0.0.0", port=port)
+  .step-dot { width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: bold; border: 2px solid rgba(255,255,255,0.2); transition: all 0.3s; }
